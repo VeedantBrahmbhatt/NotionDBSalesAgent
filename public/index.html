@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Co-Pilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="home">
+    <main class="page-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Multi-User Sales Agent</p>
+          <h1>Bring your own accounts, keys, and inbox.</h1>
+          <p class="hero-copy">
+            Each user signs up, saves their own Groq, Notion, and Gmail credentials, then runs the lead workflow against their own account.
+          </p>
+        </div>
+        <div id="session-bar" class="session-bar hidden">
+          <div>
+            <p id="user-name" class="session-name"></p>
+            <p id="user-email" class="session-email"></p>
+          </div>
+          <div class="session-actions">
+            <a class="secondary nav-link" href="/settings.html">Settings</a>
+            <button id="logout-button" class="secondary">Log Out</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="flash-banner" class="flash-banner hidden"></section>
+
+      <section id="auth-view" class="auth-grid">
+        <article class="panel auth-panel">
+          <div class="panel-header">
+            <h2>Create Account</h2>
+            <p class="panel-subtitle">Local prototype auth for your app users</p>
+          </div>
+          <form id="signup-form" class="form-grid">
+            <label>
+              <span>Name</span>
+              <input name="name" type="text" placeholder="Alex Morgan" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="alex@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="At least 8 characters" required />
+            </label>
+            <button class="primary" type="submit">Sign Up</button>
+          </form>
+        </article>
+
+        <article class="panel auth-panel">
+          <div class="panel-header">
+            <h2>Log In</h2>
+            <p class="panel-subtitle">Use an existing account</p>
+          </div>
+          <form id="login-form" class="form-grid">
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="alex@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Your password" required />
+            </label>
+            <button class="primary" type="submit">Log In</button>
+          </form>
+        </article>
+      </section>
+
+      <section id="app-view" class="app-view hidden">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Workspace Status</h2>
+              <p class="panel-subtitle">Run the agent here. Update keys on the separate Settings page.</p>
+            </div>
+            <div id="credentials-summary" class="badge-row"></div>
+          </div>
+        </section>
+
+        <section class="status-grid">
+          <article class="card">
+            <p class="label">Polling</p>
+            <p id="polling-status" class="metric">-</p>
+          </article>
+          <article class="card">
+            <p class="label">Current Run</p>
+            <p id="processing-status" class="metric">-</p>
+          </article>
+          <article class="card">
+            <p class="label">Last Check</p>
+            <p id="last-run" class="metric small">-</p>
+          </article>
+          <article class="card">
+            <p class="label">Last Success</p>
+            <p id="last-success" class="metric small">-</p>
+          </article>
+        </section>
+
+        <section class="toolbar">
+          <button id="run-now" class="primary">Check Inbox Now</button>
+          <button id="toggle-polling" class="secondary">Pause Polling</button>
+        </section>
+
+        <section class="panel-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Recent Runs</h2>
+              <p id="run-summary" class="panel-subtitle">No data yet.</p>
+            </div>
+            <div id="runs" class="run-list empty">Waiting for the first sync.</div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Activity Log</h2>
+              <p class="panel-subtitle">Newest first</p>
+            </div>
+            <div id="logs" class="log-list empty">No activity recorded yet.</div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <template id="run-template">
+      <article class="run-card">
+        <div class="run-head">
+          <div>
+            <p class="run-time"></p>
+            <p class="run-status"></p>
+          </div>
+          <div class="run-stats"></div>
+        </div>
+        <div class="email-list"></div>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

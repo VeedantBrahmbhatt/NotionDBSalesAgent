@@ -1,0 +1,18 @@
+{
+  "name": "sales-copilot",
+  "version": "1.0.0",
+  "description": "Multi-user AI Sales Co-Pilot — Gmail -> Groq Agent -> Notion -> Gmail Draft",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "start:worker": "node index.js",
+    "auth": "node auth.js"
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.15",
+    "dotenv": "^16.4.5",
+    "googleapis": "^140.0.1",
+    "groq-sdk": "^0.7.0"
+  }
+}

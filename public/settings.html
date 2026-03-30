@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Co-Pilot Settings</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="settings">
+    <main class="page-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Account Settings</p>
+          <h1>Manage the keys behind your workspace.</h1>
+          <p class="hero-copy">
+            Saved credentials stay attached to your account. Leave secret fields blank to keep the existing saved value.
+          </p>
+        </div>
+        <div id="session-bar" class="session-bar hidden">
+          <div>
+            <p id="user-name" class="session-name"></p>
+            <p id="user-email" class="session-email"></p>
+          </div>
+          <div class="session-actions">
+            <a class="secondary nav-link" href="/">Home</a>
+            <button id="logout-button" class="secondary">Log Out</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="flash-banner" class="flash-banner hidden"></section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Credentials</h2>
+            <p class="panel-subtitle">Each account has its own Groq, Notion, and Gmail configuration</p>
+          </div>
+          <div id="credentials-summary" class="badge-row"></div>
+        </div>
+
+        <form id="credentials-form" class="settings-grid">
+          <label>
+            <span>Groq API Key</span>
+            <input name="groqApiKey" type="password" placeholder="Saved separately per account" />
+          </label>
+          <label>
+            <span>Notion Token</span>
+            <input name="notionToken" type="password" placeholder="Leave blank to keep existing token" />
+          </label>
+          <label>
+            <span>Notion Database ID</span>
+            <input id="notion-db-id" name="notionDbId" type="text" placeholder="Database ID" />
+          </label>
+          <label>
+            <span>Gmail Client ID</span>
+            <input id="gmail-client-id" name="gmailClientId" type="text" placeholder="xxxx.apps.googleusercontent.com" />
+          </label>
+          <label>
+            <span>Gmail Client Secret</span>
+            <input name="gmailClientSecret" type="password" placeholder="Leave blank to keep existing secret" />
+          </label>
+          <label>
+            <span>Gmail Redirect URI</span>
+            <input id="gmail-redirect-uri" name="gmailRedirectUri" type="text" placeholder="http://localhost:3000/oauth/google/callback" />
+          </label>
+          <label>
+            <span>Gmail Refresh Token</span>
+            <input name="gmailRefreshToken" type="password" placeholder="Usually set through Connect Gmail" />
+          </label>
+          <div class="settings-actions">
+            <button id="save-credentials" class="primary" type="submit">Save Changes</button>
+            <button id="connect-gmail" class="secondary" type="button">Connect Gmail</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

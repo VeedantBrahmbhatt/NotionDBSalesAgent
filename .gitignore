@@ -1,0 +1,15 @@
+
+data/
+token.json
+seen_messages.json
+# Secrets and credentials
+.env
+token.json
+data/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
